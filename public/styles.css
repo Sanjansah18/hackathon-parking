@@ -1,0 +1,85 @@
+:root{
+  --brand:#0d6efd;
+  --muted:#6c757d;
+  --card-radius:12px;
+  --glass: rgba(255,255,255,0.7);
+}
+
+/* Base */
+*{box-sizing:border-box}
+body{
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#f6f9ff 0%, #ffffff 40%);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  margin:0;
+  padding-bottom:80px;
+}
+
+/* NAVBAR logo circle */
+.logo{
+  width:44px;height:44px;background:var(--brand);color:#fff;font-size:18px;
+}
+
+/* Header / stats */
+.container h2{font-weight:600}
+#stats{opacity:.9}
+
+/* Card grid */
+.card-slot{border-radius:var(--card-radius);transition:transform .12s ease,box-shadow .12s ease}
+.card-slot:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(13,110,253,0.08)}
+.card-slot .card-body{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* Status styles */
+.badge-status{
+  display:inline-block;padding:.35rem .6rem;border-radius:999px;font-weight:600;
+}
+.status-available{background:#e7f5ff;color:#055160}
+.status-booked{background:#fff0f0;color:#7a1515}
+.status-reserved{background:#fff7e6;color:#6a5200}
+
+/* Booked background */
+.bg-booked{background:linear-gradient(90deg,#fff2f2,#fff5f7)}
+
+/* Small helper */
+.small-muted{font-size:.85rem;color:var(--muted)}
+
+/* Modal tweaks */
+.modal-content{border-radius:14px}
+.modal .form-control{border-radius:8px}
+
+/* Search input */
+#searchInput{max-width:380px}
+
+/* Toasts */
+.toast-custom{
+  min-width:220px;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(15,23,42,0.08);
+  padding:.6rem .8rem;
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  display:flex;gap:.6rem;align-items:center;
+}
+.toast-custom .icon{width:36px;height:36px;border-radius:8px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center;color:#fff}
+
+/* Loading skeleton */
+.skeleton{
+  background:linear-gradient(90deg,#f0f0f0,#e9eef7,#f0f0f0);
+  background-size:200% 100%;
+  animation:skeleton 1.4s linear infinite;
+  border-radius:8px;height:100px;
+}
+@keyframes skeleton{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Responsive tweaks */
+@media (max-width:767px){
+  #searchInput{width:120px}
+  .logo{width:38px;height:38px}
+}
+
+/* Admin / MyBookings small tweaks */
+.table img{max-width:64px;border-radius:8px}
+
+/* subtle footer spacing */
+footer{padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
